@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth">
+    <h1>Place Order</h1>
+    <div class="product-summary">
+        <h3>{{ product.name }}</h3>
+        <p class="price">₹ {{ product.price }}</p>
+        <p>Available Stock: <strong>{{ product.stock }} units</strong></p>
+    </div>
+    
+    <form method="POST" class="form-card">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
+            {% if product.stock < 5 %}
+                <small style="color: #fbbf24; font-size: 12px; margin-top: 4px; display: block;">⚠️ Only {{ product.stock }} left in stock!</small>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label>Shipping Address</label>
+            <textarea name="shipping_address" rows="3" required placeholder="Enter your complete delivery address..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required placeholder="e.g., +91 9876543210" pattern="[0-9+\s-]+">
+        </div>
+        
+        <div class="order-summary" style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: 8px; margin: 16px 0;">
+            <p style="color: rgba(255,255,255,0.9); display: flex; justify-content: space-between;">
+                <span>Subtotal:</span>
+                <span id="subtotal">₹ {{ product.price }}</span>
+            </p>
+            <p style="color: #fbbf24; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; margin-top: 8px;">
+                <span>Total:</span>
+                <span id="total">₹ {{ product.price }}</span>
+            </p>
+        </div>
+        
+        <button class="btn" type="submit">Confirm Order</button>
+    </form>
+</section>
+
+<script>
+const quantityInput = document.querySelector('input[name="quantity"]');
+const pricePerUnit = {{ product.price }};
+
+quantityInput.addEventListener('input', function() {
+    const quantity = parseInt(this.value) || 1;
+    const total = (quantity * pricePerUnit).toFixed(2);
+    document.getElementById('subtotal').textContent = '₹ ' + total;
+    document.getElementById('total').textContent = '₹ ' + total;
+});
+</script>
+{% endblock %}

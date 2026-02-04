@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero hero-commerce">
+    <div class="hero-copy">
+        <p class="eyebrow">SoundKart • Premium Audio</p>
+        <h1>Find your perfect sound</h1>
+        <p class="hero-subtitle">Shop curated audio gear with clear pricing, fast support, and products picked for everyday listening.</p>
+        <div class="hero-actions">
+            <a class="btn" href="{% url 'products:list' %}">Shop Now</a>
+            <a class="btn ghost" href="{% url 'pages:collections' %}">Browse Collections</a>
+        </div>
+        <div class="trust-bar">
+            <div class="trust-item">✓ Free delivery over ₹999</div>
+            <div class="trust-item">✓ 7-day easy returns</div>
+            <div class="trust-item">✓ Secure checkout</div>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="promo-card">
+            <p class="promo-label">Deal of the Week</p>
+            <h3>Wireless Earbuds</h3>
+            <p>Up to 30-hour battery with active noise cancellation.</p>
+            <div class="promo-price">From ₹1,999</div>
+            <a class="btn small" href="{% url 'products:list' %}">Explore Deals</a>
+        </div>
+        <div class="stat-row">
+            <div class="stat">
+                <span class="stat-value">50+ Brands</span>
+                <span class="stat-label">Top audio makers</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">1,000+ Reviews</span>
+                <span class="stat-label">Trusted by users</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2>Shop by Category</h2>
+        <a class="link" href="{% url 'pages:collections' %}">View all categories →</a>
+    </div>
+    <div class="tile-grid">
+        <a class="tile-card" href="{% url 'pages:collections' %}">
+            <h3>Earbuds</h3>
+            <p>Compact fit with powerful bass.</p>
+            <span class="tile-cta">Explore</span>
+        </a>
+        <a class="tile-card" href="{% url 'pages:collections' %}">
+            <h3>Neckbands</h3>
+            <p>Comfortable for all-day listening.</p>
+            <span class="tile-cta">Explore</span>
+        </a>
+        <a class="tile-card" href="{% url 'pages:collections' %}">
+            <h3>Earphones</h3>
+            <p>Crystal clear vocals and balanced sound.</p>
+            <span class="tile-cta">Explore</span>
+        </a>
+        <a class="tile-card" href="{% url 'pages:collections' %}">
+            <h3>Headphones</h3>
+            <p>Studio-quality sound and noise isolation.</p>
+            <span class="tile-cta">Explore</span>
+        </a>
+    </div>
+</section>
+
+<section class="section promo-strip">
+    <div>
+        <h2>New arrivals every week</h2>
+        <p>Discover fresh releases and limited-time offers across our audio lineup.</p>
+    </div>
+    <div class="promo-actions">
+        <a class="btn" href="{% url 'products:list' %}">Browse New Arrivals</a>
+        <a class="btn ghost" href="{% url 'pages:about' %}">Why SoundKart?</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2>Popular picks</h2>
+        <a class="link" href="{% url 'products:list' %}">See all products →</a>
+    </div>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-body">
+                <h3>Noise-Canceling Headphones</h3>
+                <p class="category">Headphones</p>
+                <p class="price">From ₹4,999</p>
+                <a class="btn small" href="{% url 'products:list' %}">Shop now</a>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-body">
+                <h3>True Wireless Earbuds</h3>
+                <p class="category">Earbuds</p>
+                <p class="price">From ₹1,499</p>
+                <a class="btn small" href="{% url 'products:list' %}">Shop now</a>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-body">
+                <h3>Sport Neckbands</h3>
+                <p class="category">Neckbands</p>
+                <p class="price">From ₹1,299</p>
+                <a class="btn small" href="{% url 'products:list' %}">Shop now</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Media (Optional, but good practice if mixed with code)
+# media/

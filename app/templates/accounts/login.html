@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth">
+    <h1>Login</h1>
+    
+    <form method="post" class="form-card" id="loginForm">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="error-box">
+                {% for error in form.non_field_errors %}
+                    <p class="error-text">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div class="form-group">
+            <label>Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="field-error">
+                    {% for error in form.email.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label>Password</label>
+            {{ form.password }}
+            {% if form.password.errors %}
+                <div class="field-error">
+                    {% for error in form.password.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        <button class="btn" type="submit">Send OTP</button>
+    </form>
+
+    <form method="post" action="{% url 'accounts:quick_login' %}" id="quickLoginForm" style="display: none;">
+        {% csrf_token %}
+        <input type="hidden" name="email" id="quickLoginEmail">
+        <input type="hidden" name="password" id="quickLoginPassword">
+    </form>
+    
+    <p class="auth-secondary">New here? <a href="{% url 'accounts:register' %}" class="auth-link">Create an account</a></p>
+    
+    <!-- Test Credentials Box - Bottom -->
+    <div class="test-credentials">
+        <h3>🔑 Quick Login - Click to Use</h3>
+        <div class="credentials-grid">
+            <div class="credential-item" data-email="admin@soundkart.com" data-password="admin123">
+                <strong>👑 Admin</strong>
+                <div>
+                    <code>admin@soundkart.com</code>
+                </div>
+            </div>
+            <div class="credential-item" data-email="shopkeeper@soundkart.com" data-password="shop123">
+                <strong>🏪 Shopkeeper</strong>
+                <div>
+                    <code>shopkeeper@soundkart.com</code>
+                </div>
+            </div>
+            <div class="credential-item" data-email="user@soundkart.com" data-password="user123">
+                <strong>👤 User</strong>
+                <div>
+                    <code>user@soundkart.com</code>
+                </div>
+            </div>
+        </div>
+        <p class="credentials-hint">
+            ⚡ Click any credential above to login instantly (no OTP)
+        </p>
+    </div>
+</section>
+
+<style>
+.credential-item:hover {
+    background: rgba(251, 191, 36, 0.2) !important;
+    border-color: #fbbf24 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+}
+
+.credential-item:active {
+    transform: translateY(0);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const credentialItems = document.querySelectorAll('.credential-item');
+    const quickEmail = document.getElementById('quickLoginEmail');
+    const quickPassword = document.getElementById('quickLoginPassword');
+    const quickForm = document.getElementById('quickLoginForm');
+    
+    credentialItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const email = this.getAttribute('data-email');
+            const password = this.getAttribute('data-password');
+
+            // Quick login (bypass OTP for demo accounts)
+            quickEmail.value = email;
+            quickPassword.value = password;
+            
+            // Visual feedback
+            this.style.background = 'rgba(251, 191, 36, 0.3)';
+            setTimeout(() => {
+                this.style.background = 'rgba(0,0,0,0.2)';
+            }, 300);
+            
+            setTimeout(() => {
+                quickForm.submit();
+            }, 200);
+        });
+    });
+});
+</script>
+{% endblock %}
