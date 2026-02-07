@@ -27,16 +27,16 @@
                                 <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width: 80px; padding: 5px;">
                                 <input type="hidden" name="next" value="{{ request.path }}">
                             </div>
-                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                            <button type="submit" class="btn">Add to Cart</button>
                         </form>
-                        <a href="{% url 'products:place_order' product.id %}" class="btn">Place Order</a>
+                        <a href="{% url 'products:place_order' product.id %}" class="btn ghost">Buy Now</a>
                     </div>
                 {% else %}
                     <p class="out-of-stock">Out of Stock</p>
                 {% endif %}
             {% endif %}
         {% else %}
-            <p><a href="{% url 'login' %}">Login</a> to add items to cart or place orders.</p>
+            <p><a href="{% url 'accounts:login' %}">Login</a> to add items to cart or place orders.</p>
         {% endif %}
     </div>
 </section>

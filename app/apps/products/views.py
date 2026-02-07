@@ -16,7 +16,32 @@ def is_admin(user):
 
 def product_list(request):
     products = Product.objects.all().order_by('-created_at')
-    return render(request, 'products/product_list.html', {'products': products})
+    cart_item_map = {}
+
+    if request.user.is_authenticated and getattr(request.user, 'user_type', None) == 'user':
+        from apps.cart.models import Cart
+
+        try:
+            cart = Cart.objects.get(user=request.user)
+            cart_item_map = {item.product_id: item for item in cart.items.all()}
+        except Cart.DoesNotExist:
+            cart_item_map = {}
+
+    if cart_item_map:
+        for product in products:
+            product.cart_item = cart_item_map.get(product.id)
+    else:
+        for product in products:
+            product.cart_item = None
+
+    return render(
+        request,
+        'products/product_list.html',
+        {
+            'products': products,
+            'cart_item_map': cart_item_map,
+        },
+    )
 
 
 def product_detail(request, pk):

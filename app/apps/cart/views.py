@@ -10,7 +10,7 @@ from apps.products.models import Product
 from .models import Cart, CartItem, Order, OrderItem
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def view_cart(request):
     """Display user's shopping cart"""
     try:
@@ -26,7 +26,7 @@ def view_cart(request):
     return render(request, 'cart/cart.html', context)
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def add_to_cart(request, product_id):
     """Add product to cart"""
     product = get_object_or_404(Product, id=product_id)
@@ -54,7 +54,7 @@ def add_to_cart(request, product_id):
     return redirect(request.POST.get('next', 'products:list'))
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def update_cart_item(request, item_id):
     """Update quantity of item in cart"""
     cart_item = get_object_or_404(CartItem, id=item_id)
@@ -76,7 +76,7 @@ def update_cart_item(request, item_id):
     return redirect('view_cart')
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def remove_from_cart(request, item_id):
     """Remove item from cart"""
     cart_item = get_object_or_404(CartItem, id=item_id)
@@ -92,7 +92,7 @@ def remove_from_cart(request, item_id):
     return redirect('view_cart')
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def checkout(request):
     """Checkout page - order review and address entry"""
     try:
@@ -124,7 +124,7 @@ def checkout(request):
             total_amount=total_amount,
             shipping_address=shipping_address,
             phone=phone,
-            status='confirmed'
+            status='pending'
         )
         
         # Create order items from cart
@@ -139,8 +139,8 @@ def checkout(request):
         # Clear cart
         cart.items.all().delete()
         
-        messages.success(request, f"Order placed successfully! Order #: {order_number}")
-        return redirect('order_confirmation', order_id=order.id)
+        messages.success(request, f"Order created. Please complete payment to confirm. Order #: {order_number}")
+        return redirect('payment', order_id=order.id)
     
     context = {
         'cart': cart,
@@ -150,7 +150,32 @@ def checkout(request):
     return render(request, 'cart/checkout.html', context)
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
+def payment(request, order_id):
+    """Payment page"""
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+
+    if request.method == 'POST':
+        payment_method = request.POST.get('payment_method')
+        if not payment_method:
+            messages.error(request, 'Please select a payment method.')
+            return redirect('payment', order_id=order.id)
+
+        if order.status != 'confirmed':
+            order.status = 'confirmed'
+            order.save(update_fields=['status'])
+
+        messages.success(request, 'Payment successful! Your order is confirmed.')
+        return redirect('order_confirmation', order_id=order.id)
+
+    context = {
+        'order': order,
+        'order_items': order.items.all(),
+    }
+    return render(request, 'cart/payment.html', context)
+
+
+@login_required(login_url='accounts:login')
 def order_confirmation(request, order_id):
     """Order confirmation page"""
     order = get_object_or_404(Order, id=order_id)
@@ -167,7 +192,7 @@ def order_confirmation(request, order_id):
     return render(request, 'cart/order_confirmation.html', context)
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def order_history(request):
     """User's order history"""
     orders = Order.objects.filter(user=request.user)
@@ -177,7 +202,7 @@ def order_history(request):
     return render(request, 'cart/order_history.html', context)
 
 
-@login_required(login_url='login')
+@login_required(login_url='accounts:login')
 def order_detail(request, order_id):
     """Order detail page"""
     order = get_object_or_404(Order, id=order_id)
